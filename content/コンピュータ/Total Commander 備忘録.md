@@ -40,7 +40,7 @@ wordpress_id: 979
 
 ### Total Commander の設定
 #### ― インストール ―
-[Download Total Commander 8.51a final](http://www.ghisler.com/amazons3.php) から、インストーラをダウンロード。8.01 までは、32bit バージョンを使用していたが、今回から 64bit バージョンを使ってみることにする。インストール方法は、ダウンロードしたインストーラをダブルクリックする。
+[Download Total Commander](https://www.ghisler.com/download.htm) から、インストーラをダウンロード。8.01 までは、32bit バージョンを使用していたが、今回から 64bit バージョンを使ってみることにする。インストール方法は、ダウンロードしたインストーラをダブルクリックする。
 
 私は、事務所と自宅の PC 環境を揃えているので、Dropbox にインストールした。しかしながらユーザデータのロケーションは、標準の
 
