@@ -370,6 +370,20 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
     `)
   }
 
+  // Explorer initializes on navigation only. Our desktop layout hides its
+  // toggle, so reset the panel when crossing the mobile breakpoint as well.
+  componentResources.afterDOMLoaded.push(`
+    matchMedia("(max-width: 800px)").addEventListener("change", ({ matches }) => {
+      const explorer = document.querySelector(".sidebar.left > .explorer")
+      if (!explorer) return
+      explorer.classList.toggle("collapsed", matches)
+      for (const button of explorer.querySelectorAll(".explorer-toggle")) {
+        button.setAttribute("aria-expanded", String(!matches))
+      }
+      document.documentElement.classList.remove("mobile-no-scroll")
+    })
+  `)
+
   // 初回のnavイベントより先にExcalidraw専用ページの操作を登録する。
   componentResources.afterDOMLoaded.push(excalidrawNavigationScript)
 

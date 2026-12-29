@@ -1795,14 +1795,15 @@ body:has(.page[data-frame="excalidraw"]) {
     overflow-y: auto;
   }
 
-  .page > #quartz-body > .sidebar.left:not(:has(.explorer.nav-files-container:not(.collapsed))) {
+  // Explorer 5.6 places nav-files-container on the list; the parent owns collapsed.
+  .page > #quartz-body > .sidebar.left:not(:has(.explorer:not(.collapsed))) {
     height: $mobile-topbar-height;
     min-height: $mobile-topbar-height;
     padding: 0;
     overflow: hidden;
   }
 
-  .page > #quartz-body > .sidebar.left:has(.explorer.nav-files-container:not(.collapsed)) {
+  .page > #quartz-body > .sidebar.left:has(.explorer:not(.collapsed)) {
     left: 0;
     transform: none;
 
@@ -1855,12 +1856,12 @@ body:has(.page[data-frame="excalidraw"]) {
     box-shadow: none;
   }
 
-  .page > #quartz-body > .sidebar.left:not(:has(.explorer.nav-files-container:not(.collapsed)))
+  .page > #quartz-body > .sidebar.left:not(:has(.explorer:not(.collapsed)))
     .explorer-toggle.mobile-explorer {
     top: 0.55rem;
   }
 
-  .page > #quartz-body > .sidebar.left:has(.explorer.nav-files-container:not(.collapsed))
+  .page > #quartz-body > .sidebar.left:has(.explorer:not(.collapsed))
     .explorer-toggle.mobile-explorer {
     top: 0.55rem;
     right: 1rem;
@@ -1886,7 +1887,7 @@ body:has(.page[data-frame="excalidraw"]) {
     z-index: 10050;
   }
 
-  .page > #quartz-body > .sidebar.left:not(:has(.explorer.nav-files-container:not(.collapsed)))
+  .page > #quartz-body > .sidebar.left:not(:has(.explorer:not(.collapsed)))
     > h2.page-title {
     position: absolute;
     top: $mobile-banner-top;
@@ -1906,7 +1907,7 @@ body:has(.page[data-frame="excalidraw"]) {
     transform: none;
   }
 
-  .page > #quartz-body > .sidebar.left:has(.explorer.nav-files-container:not(.collapsed))
+  .page > #quartz-body > .sidebar.left:has(.explorer:not(.collapsed))
     > h2.page-title {
     display: none;
   }
@@ -1919,7 +1920,7 @@ body:has(.page[data-frame="excalidraw"]) {
     display: none;
   }
 
-  .page > #quartz-body > .sidebar.left:has(.explorer.nav-files-container:not(.collapsed))
+  .page > #quartz-body > .sidebar.left:has(.explorer:not(.collapsed))
     > .flex-component {
     display: flex;
     position: absolute;
@@ -1988,7 +1989,7 @@ body:has(.page[data-frame="excalidraw"]) {
   // Explorer list
   // ---------------------------------------------------------------------------
 
-  .page > #quartz-body > .sidebar.left > .explorer.nav-files-container {
+  .page > #quartz-body > .sidebar.left > .explorer {
     width: calc(100vw - 2rem);
     max-width: calc(100vw - 2rem);
     height: auto;
@@ -2001,18 +2002,18 @@ body:has(.page[data-frame="excalidraw"]) {
   }
 
   .page > #quartz-body > .sidebar.left
-    > .explorer.nav-files-container.collapsed
+    > .explorer.collapsed
     .explorer-content {
     display: none;
   }
 
   .page > #quartz-body > .sidebar.left
-    > .explorer.nav-files-container:not(.collapsed) {
+    > .explorer:not(.collapsed) {
     padding-top: $mobile-explorer-list-top;
   }
 
   .page > #quartz-body > .sidebar.left
-    > .explorer.nav-files-container:not(.collapsed)
+    > .explorer:not(.collapsed)
     .explorer-content {
     display: block;
     position: static;
@@ -2167,9 +2168,9 @@ body:has(.page[data-frame="excalidraw"]) {
     display: none;
   }
 
-  .page > #quartz-body:has(> .sidebar.left > .explorer.nav-files-container:not(.collapsed))
+  .page > #quartz-body:has(> .sidebar.left > .explorer:not(.collapsed))
     > .center,
-  .page > #quartz-body:has(> .sidebar.left > .explorer.nav-files-container:not(.collapsed))
+  .page > #quartz-body:has(> .sidebar.left > .explorer:not(.collapsed))
     > footer {
     display: none;
   }
@@ -2230,22 +2231,22 @@ body:has(.page[data-frame="excalidraw"]) {
   // ---------------------------------------------------------------------------
 
   .page > #quartz-body > .sidebar.left
-    > .explorer.nav-files-container:not(.collapsed)
+    > .explorer:not(.collapsed)
     .explorer-toggle.mobile-explorer {
     position: absolute;
   }
 
   .page > #quartz-body > .sidebar.left
-    > .explorer.nav-files-container:not(.collapsed)
+    > .explorer:not(.collapsed)
     .explorer-toggle.mobile-explorer > svg {
     display: none;
   }
 
   .page > #quartz-body > .sidebar.left
-    > .explorer.nav-files-container:not(.collapsed)
+    > .explorer:not(.collapsed)
     .explorer-toggle.mobile-explorer::before,
   .page > #quartz-body > .sidebar.left
-    > .explorer.nav-files-container:not(.collapsed)
+    > .explorer:not(.collapsed)
     .explorer-toggle.mobile-explorer::after {
     content: "";
     position: absolute;
@@ -2259,13 +2260,13 @@ body:has(.page[data-frame="excalidraw"]) {
   }
 
   .page > #quartz-body > .sidebar.left
-    > .explorer.nav-files-container:not(.collapsed)
+    > .explorer:not(.collapsed)
     .explorer-toggle.mobile-explorer::before {
     transform: translate(-50%, -50%) rotate(45deg);
   }
 
   .page > #quartz-body > .sidebar.left
-    > .explorer.nav-files-container:not(.collapsed)
+    > .explorer:not(.collapsed)
     .explorer-toggle.mobile-explorer::after {
     transform: translate(-50%, -50%) rotate(-45deg);
   }

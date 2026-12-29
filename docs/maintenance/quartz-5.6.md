@@ -37,6 +37,7 @@ node --import tsx --test quartz/cli/local-plugin-path.test.js quartz/plugins/loa
 node scripts/verify-migration.mjs ../baseline/public ../grouped/public
 node scripts/test-adsense.mjs
 node scripts/test-offline.mjs
+node scripts/test-mobile-menu.mjs
 ```
 
 比較スクリプトの第1引数は旧5.0の出力、第2引数は集約のみ適用した5.0の出力（省略可）。同じ記事集合を使う。広告テストには公開用ビルドを使い、外部送信をテスト内で遮断する。ブラウザ検査には Playwright と Chromium が必要。外部環境の Playwright を使う場合は `PLAYWRIGHT_MODULE` にモジュールの絶対パス、Edge を使う場合は `PLAYWRIGHT_CHROMIUM_EXECUTABLE` に実行ファイルを指定する。
@@ -48,9 +49,12 @@ node scripts/test-offline.mjs
 | 公開用ビルド | 正規化した旧サイトマップ708 URLを維持し、同タグのURLを追加。検索索引の tags と tags/index は後者に一本化。RSS、CNAME、ads.txt を確認 |
 | 広告 | 対象273件、オフライン0件。SPA遷移、検索、解析除外、画面幅を模擬通信で検査 |
 | オフライン | 通信を遮断したEdgeで検索からの遷移、タグ一覧、画像説明、Canvas、グラフの初期化を確認 |
+| スマホメニュー | 通常・オフラインで320、390、800pxの全画面表示と開閉、801pxへの切り替え、メニューからのページ移動を検査 |
 | 型・単体検査 | TypeScript と関連テスト26件が成功 |
 
 `npx quartz plugin doctor` は graph-ja、backlinks、recent-notes を重複として3件のエラーにする。ビルドも同じ3件を警告する。前2件はPCの右欄とモバイルの本文下、最近のノートはトップ・404とその他で配置を変えるために残した。診断を通すためだけに片方を削除しない。
+
+5.6では Explorer の開閉状態は親の `.explorer` が持ち、`.nav-files-container` は子の一覧に付く。`custom.scss` は親の `.collapsed` を参照する。PC用開閉ボタンは非表示のため、`componentResources.ts` で800pxの境界を越えた際にPCは展開、モバイルは折り畳みに戻す。ブレークポイント変更時は両方を確認する。
 
 ## 公開前後の目視
 
