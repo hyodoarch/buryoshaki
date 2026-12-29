@@ -55,7 +55,7 @@ Movable Type 3.2 にすることにより、スパム対策は講じられまし
 6. mt-config.cgi の書き換え。具体的には
    63行目　ObjectDriver DBI::sqlite
    64行目　Database /virtual/hyodo/public\_html/cgi-bin/sqlite/db.dat
-   70行目　#DataSource ./db　　＞＞　#を付ける
+   70行目　`#DataSource ./db`　　＞＞　`#`を付ける
 7. mt-db-convert.cgiを消去
 
 以上でSQLiteに変更され、問題は解決しました。

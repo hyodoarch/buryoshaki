@@ -1,6 +1,8 @@
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 import { registerCondition } from "./quartz/plugins/loader/conditions"
 import { componentRegistry } from "./quartz/components/registry"
+import { write } from "./quartz/plugins/emitters/helpers"
+import type { FullSlug } from "./quartz/util/path"
 import * as ExternalPlugin from "./.quartz/plugins"
 
 // index.md と 404 ページに表示する条件
@@ -23,9 +25,10 @@ registerCondition(
 type ExplorerNode = {
   isFolder: boolean
   displayName?: string
+  slugSegment?: string
 }
 
-componentRegistry.setOptionOverrides("explorer", {
+componentRegistry.setOptionOverrides("@quartz-community/explorer", {
   // canvas / excalidraw をExplorerから非表示
   filterFn: (node: ExplorerNode) => {
     const hiddenFolders = new Set(["canvas", "excalidraw", "tags"])
@@ -79,5 +82,18 @@ ExternalPlugin.RecentNotes({
 })
 
 const config = await loadQuartzConfig()
+// Preserve old bookmarks for /tags.html. The actual list now lives at /tags/.
+config.plugins.emitters.push({
+  name: "LegacyTagIndex",
+  async *emit(ctx) {
+    const target = ctx.argv.offline ? "./tags/index.html" : "./tags/"
+    yield write({
+      ctx,
+      slug: "tags" as FullSlug,
+      ext: ".html",
+      content: `<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>タグ一覧</title><link rel="canonical" href="${target}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">タグ一覧</a></body></html>`,
+    })
+  },
+})
 export default config
 export const layout = await loadQuartzLayout()

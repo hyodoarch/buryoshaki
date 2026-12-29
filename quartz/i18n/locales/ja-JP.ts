@@ -68,6 +68,7 @@ export default {
     error: {
       title: "Not Found",
       notFound: "ページが見つかりません。検索してみてください。",
+      home: "ホームに戻る",
     },
     folderContent: {
       folder: "フォルダ",

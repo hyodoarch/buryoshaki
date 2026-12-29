@@ -27,12 +27,12 @@ wordpress_id: 182
 
 ## パラメータの説明
 parents=`137`　･･････取得したいドキュメントフォルダ id
-depth=`2　･･････取得する階層の深さ。
+depth=`2`　･･････取得する階層の深さ。
 language=`japanese-utf8` 　･･････日本語ファイルを使用
 extenders=`tagging` 　･･････タギングを使えるようにする
 tagData=`categoryUse` 　･･････タグに使うカスタムフィールドを指定
 tagDelimiter=`,` 　･･････タグの区切り文字を指定
-tags=`[[GetField? &parent=`1` &parentLevel=`1` &field=`pagetitle`]]` 　･･････親ドキュメントフォルダ名と一致するタグ（tagDataで指定したフィールドのタグ）を抽出。GetField スニペットはとても便利です。
+`` tags=`[[GetField? &parent=`1` &parentLevel=`1` &field=`pagetitle`]]` `` 　･･････親ドキュメントフォルダ名と一致するタグ（tagDataで指定したフィールドのタグ）を抽出。GetField スニペットはとても便利です。
 orderBy=`pagetitle ASC`　･･････pagetitleを昇順にソート
 start=`[\*pagetitle\*]`　･･････表示オフセット。抽出したドキュメントのn-1番目から表示する。
 total=`1` 　･･････抽出したドキュメントを何件表示するか
@@ -60,7 +60,7 @@ tpl=`doguByCategoryMain`　･･････テンプレートを指定（チ�
 
 ## プレイスホルダの説明
 [+workImage+]　･･････Dittoで抽出したドキュメントの画像用カスタムテンプレート変数を取得
-[[GetField? &parent=`1` &parentLevel=`1` &field=`pagetitle`]]　･･････親ドキュメントのリソース名をGetField スニペットで取得
+`` [[GetField? &parent=`1` &parentLevel=`1` &field=`pagetitle`]] ``　･･････親ドキュメントのリソース名をGetField スニペットで取得
 [+workName+]　･･････Dittoで抽出したドキュメントから作品名用カスタムテンプレート変数を取得
 [+artistName+]　･･････Dittoで抽出したドキュメントから作家名用カスタムテンプレート変数を取得
 [+workMaterial+]　･･････Dittoで抽出したドキュメントから材質用カスタムテンプレート変数を取得

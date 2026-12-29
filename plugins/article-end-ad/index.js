@@ -18,6 +18,7 @@ export function ArticleEndAd(options = {}) {
   )
 
   function ArticleEndAdComponent({ ctx, cfg, fileData }) {
+    if (ctx.argv?.offline || ctx.argv?.serve || process.env.BURYOSHAKI_PREVIEW === "1") return null
     const slug = fileData.slug
     if (
       !slug ||
@@ -54,6 +55,8 @@ export function ArticleEndAd(options = {}) {
   }
 
   ArticleEndAdComponent.css = style
-  ArticleEndAdComponent.afterDOMLoaded = script
+  if (process.env.QUARTZ_OFFLINE_BUILD !== "1" && process.env.BURYOSHAKI_PREVIEW !== "1") {
+    ArticleEndAdComponent.afterDOMLoaded = script
+  }
   return ArticleEndAdComponent
 }

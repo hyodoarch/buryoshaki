@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "scripts": {
+    "build": "node --check index.js && node --check adsense.js"
+  },
   "exports": {
     ".": "./index.js",
     "./components": "./index.js"

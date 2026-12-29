@@ -1100,7 +1100,7 @@ body[data-slug="index"] {
   }
 
   // Excalidraw 埋め込みを本文幅に揃え、タイトルは Canvas と同じサイズにする
-  blockquote.transclude:has(> article.excalidraw-page) {
+  .transclude:has(article.excalidraw-page) {
     @include main-content-width;
     box-sizing: border-box;
     padding-left: 0;
@@ -1113,13 +1113,13 @@ body[data-slug="index"] {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto;
 
-    > h1 {
+    > .markdown-embed-title {
       grid-column: 1;
       grid-row: 1;
       font-size: $font-list-title;
     }
 
-    > article.excalidraw-page {
+    > .markdown-embed-content {
       grid-column: 1;
       grid-row: 2;
       min-width: 0;
@@ -1127,6 +1127,10 @@ body[data-slug="index"] {
       max-width: none;
       margin-left: 0;
       margin-right: 0;
+    }
+
+    > a.markdown-embed-link {
+      display: none;
     }
 
     > a.transclude-src {
@@ -1346,6 +1350,7 @@ body[data-slug="index"] {
       border-left: 1px solid var(--border);
 
       // 本文段落の下余白（1.9em）をCallout見出しには適用しない。
+      > .callout-title > .callout-title-inner,
       > .callout-title > .callout-title-inner > p {
         margin-bottom: 0;
       }
@@ -1436,7 +1441,7 @@ body[data-slug="index"] {
 .page > #quartz-body > .center
 > article:has(
   > .markdown-preview-view
-  > blockquote.transclude[data-url$=".canvas"]
+  > .transclude[data-url$=".canvas"]
 ) {
   width: 100%;
   max-width: none;
@@ -1449,7 +1454,7 @@ body[data-slug="index"] {
     max-width: none;
 
     // 通常の本文要素は従来どおり38icに戻す
-    > :not(blockquote.transclude[data-url$=".canvas"]):not(ul):not(ol):not(figure.image-captions-figure) {
+    > :not(.transclude[data-url$=".canvas"]):not(ul):not(ol):not(figure.image-captions-figure) {
       @include main-content-width;
     }
 
@@ -1464,7 +1469,7 @@ body[data-slug="index"] {
     }
 
     // Canvas埋め込みだけ.center幅いっぱい
-    > blockquote.transclude[data-url$=".canvas"] {
+    > .transclude[data-url$=".canvas"] {
       width: 100%;
       max-width: none;
       box-sizing: border-box;
@@ -1478,12 +1483,12 @@ body[data-slug="index"] {
       color: var(--dark);
 
       // Quartzが自動生成するCanvasタイトル
-      > h1 {
+      > .markdown-embed-title {
         font-size: $font-list-title;
       }
 
       // Canvasページ自体も全幅
-      > .canvas-page {
+      > .markdown-embed-content {
         width: 100%;
         max-width: none;
         margin-left: 0;
@@ -1509,13 +1514,13 @@ body[data-slug="index"] {
       grid-template-rows: auto auto;
 
       // タイトル
-      > h1 {
+      > .markdown-embed-title {
         grid-column: 1;
         grid-row: 1;
       }
 
       // Canvas本体
-      > .canvas-page {
+      > .markdown-embed-content {
         grid-column: 1;
         grid-row: 2;
       }
@@ -2066,6 +2071,7 @@ body:has(.page[data-frame="excalidraw"]) {
   // width 属性が数値の画像は下の比率指定、幅指定なし画像は自然表示幅の2/3にする。
   .page > #quartz-body > .center article > .markdown-preview-view {
     // 通常画像とcaption系プラグインの画像だけ、モバイルでは角丸を解除する。
+    > p > .image-embed:only-child > img,
     > p > img,
     > p > a:only-child > img,
     > figure.image-captions-figure > img,
@@ -2073,6 +2079,7 @@ body:has(.page[data-frame="excalidraw"]) {
       border-radius: 0;
     }
 
+    > p > .image-embed:only-child > img:is(:not([width]), [width="auto"]),
     > p > img:is(:not([width]), [width="auto"]),
     > p > a:only-child > img:is(:not([width]), [width="auto"]) {
       display: block;
@@ -2087,6 +2094,7 @@ body:has(.page[data-frame="excalidraw"]) {
     @each $specified-width in $proportional-image-widths {
       $relative-width: math.percentage(math.div($specified-width * 1px, $main-content-measure));
 
+      > p > .image-embed:only-child > img[width="#{$specified-width}"],
       > p > img[width="#{$specified-width}"],
       > p > a:only-child > img[width="#{$specified-width}"] {
         width: $relative-width;
@@ -2267,7 +2275,7 @@ body:has(.page[data-frame="excalidraw"]) {
 // 12. Responsive — wide desktop
 // =============================================================================
 
-@media all and (min-width: $wide-desktop-breakpoint) {
+@media all and (width > $wide-desktop-breakpoint) {
   .page > #quartz-body {
     grid-template-columns:
       clamp(

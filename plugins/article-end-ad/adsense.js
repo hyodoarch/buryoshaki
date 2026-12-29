@@ -1,4 +1,5 @@
 ;(() => {
+  if (window.quartzOffline || location.protocol === "file:") return
   const source =
     "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0569052513940110"
   const selector = ".center > .page-footer > .article-end-ad > ins.adsbygoogle"
