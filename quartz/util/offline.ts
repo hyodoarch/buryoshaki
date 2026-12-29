@@ -1,7 +1,7 @@
 import { readdir, readFile, writeFile } from "fs/promises"
 import path from "path"
 import { options, type VNode } from "preact"
-import { FullSlug } from "./path"
+import { type FilePath, type FullSlug, slugifyFilePath } from "./path"
 
 /**
  * Offline builds (`quartz build --offline`): a site that works opened straight from disk
@@ -74,12 +74,18 @@ const slugSets = new WeakMap<object, { count: number; slugs: ReadonlySet<string>
  */
 export function pageSlugs(ctx: {
   allSlugs: readonly string[]
+  allFiles?: readonly FilePath[]
   virtualPages: ReadonlyArray<readonly [unknown, { data: { slug?: string } }]>
 }): ReadonlySet<string> {
   const count = ctx.allSlugs.length + ctx.virtualPages.length
   const known = slugSets.get(ctx.allSlugs)
   if (known && known.count === count) return known.slugs
   const slugs = new Set<string>(ctx.allSlugs)
+  // allSlugs also includes raw attachments. Keep their real extensions unless a
+  // virtual page (e.g. a canvas) explicitly renders that file as HTML.
+  for (const file of ctx.allFiles ?? []) {
+    if (!file.endsWith(".md")) slugs.delete(slugifyFilePath(file))
+  }
   for (const page of ctx.virtualPages) {
     const slug = page[1]?.data?.slug
     if (slug) slugs.add(slug)

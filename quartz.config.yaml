@@ -293,7 +293,7 @@ plugins:
     enabled: true
     options:
       links:
-        このサイトについて: /About
+        このサイトについて: /about
         RSS: /index.xml
   - source:
       repo: github:hyodoarch/Quartz5Plugins

@@ -3,7 +3,7 @@ import test, { describe } from "node:test"
 import { h } from "preact"
 import { render } from "preact-render-to-string"
 import { isOffline, offlineHref, pageSlugs, withOfflineLinks } from "./offline"
-import { FullSlug } from "./path"
+import { FilePath, FullSlug } from "./path"
 
 const slugs = new Set(["index", "notes/a", "notes/v1.2", "notes/index", "folder/index", "Über uns"])
 const from = "notes/a" as FullSlug
@@ -85,4 +85,15 @@ test("pageSlugs: source and virtual pages, without reading a virtual page's tree
   const ctx = { allSlugs: ["index", "notes/a"], virtualPages: [virtual] }
   assert.deepEqual([...pageSlugs(ctx)], ["index", "notes/a", "tags/a/index"])
   assert.equal(offlineHref("../tags/a", from, pageSlugs(ctx)), "../tags/a/index.html")
+})
+
+test("offline links preserve image files and still target rendered canvas pages", () => {
+  const pages = pageSlugs({
+    allSlugs: ["images/photo.jpg", "map.canvas", "notes/v1.2"],
+    allFiles: ["images/photo.jpg", "map.canvas", "notes/v1.2.md"] as FilePath[],
+    virtualPages: [[undefined, { data: { slug: "map.canvas" } }]],
+  })
+  assert.equal(offlineHref("../images/photo.jpg#x", from, pages), "../images/photo.jpg#x")
+  assert.equal(offlineHref("../map.canvas", from, pages), "../map.canvas.html")
+  assert.equal(offlineHref("./v1.2", from, pages), "./v1.2.html")
 })

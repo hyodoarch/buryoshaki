@@ -20,7 +20,8 @@ const urls = (dir) =>
       ),
     ),
   ].sort()
-const expected = html(base)
+const expected = html(base).filter((f) => f !== "googled614ff6354d873ef.html")
+const added = "tags/excalidraw.html"
 const caps = (s) => s.match(/<figcaption class="image-captions-caption">.*?<\/figcaption>/gs) ?? []
 const drafts = all("content")
   .filter((f) => f.endsWith(".md"))
@@ -35,20 +36,37 @@ const articles = (s) => s.match(/<article\b.*?<\/article>/gs) ?? []
 const grouped = process.argv[3]
 if (grouped) assert.deepEqual(html(grouped), expected)
 for (const dir of ["public", "offline-site"]) {
-  const files = html(dir)
-  assert.deepEqual(files, expected)
+  const files = html(dir).filter((f) => f !== "googled614ff6354d873ef.html")
+  assert.deepEqual(files, [...expected, added].sort())
   assert.equal(
     all(dir).some((f) => f.endsWith(".bak")),
     false,
   )
   const offline = dir !== "public"
+  const targets = new Set(all(dir))
+  let internalLinks = 0
   for (const { slug } of drafts) assert.ok(!files.includes(slug + ".html"), slug)
   let ads = 0,
     captions = 0
+  assert.match(get(dir, added), /2件のページ/)
   for (const name of files) {
-    const before = get(base, name),
-      after = get(dir, name)
-    if (grouped && !offline) assert.deepEqual(articles(get(grouped, name)), articles(before), name)
+    const before = name === added ? "" : get(base, name)
+    const after = get(dir, name)
+    // Resolve generated anchors as site paths, including the extensionless
+    // links that the offline navigation script handles at runtime.
+    const baseURL = new URL(name, "https://local.invalid/")
+    for (const [, href] of after.matchAll(/<a\s[^>]*?href="([^"]+)"/gi)) {
+      if (/^(?:#|\/\/|[a-z][a-z0-9.+-]*:)/i.test(href)) continue
+      const url = new URL(href.replaceAll("&amp;", "&"), baseURL)
+      const target = decodeURIComponent(url.pathname).slice(1).replace(/\/$/, "") || "index"
+      assert.ok(
+        [target, target + ".html", target + "/index.html"].some((path) => targets.has(path)),
+        name + " → " + href,
+      )
+      internalLinks++
+    }
+    if (grouped && !offline && name !== added)
+      assert.deepEqual(articles(get(grouped, name)), articles(before), name)
     assert.deepEqual(caps(after), caps(before), name)
     captions += caps(after).length
     const slots = (after.match(/<ins class="adsbygoogle"/g) ?? []).length
@@ -68,7 +86,10 @@ for (const dir of ["public", "offline-site"]) {
       assert.doesNotMatch(after, /googletagmanager\.com|pagead2\.googlesyndication\.com/, name)
   }
   if (!offline) {
-    assert.deepEqual(urls(dir), urls(base))
+    assert.deepEqual(
+      urls(dir),
+      [...urls(base), "https://blog.hyodo-arch.com/tags/excalidraw"].sort(),
+    )
     const index = JSON.parse(get(dir, "static/contentIndex.json"))
     const titles = new Set(Object.values(index).map((x) => x.title))
     const feed = decodeURI(get(dir, "index.xml"))
@@ -85,5 +106,5 @@ for (const dir of ["public", "offline-site"]) {
     assert.match(get(dir, "index.xml"), /<rss/)
     console.log("Canonical pages", urls(dir).length, "Drafts excluded", drafts.length)
   }
-  console.log(dir, { pages: files.length, ads, captions })
+  console.log(dir, { pages: files.length, ads, captions, internalLinks })
 }

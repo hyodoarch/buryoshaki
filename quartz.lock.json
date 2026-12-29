@@ -8,7 +8,7 @@
         "name": "article-title"
       },
       "resolved": "https://github.com/hyodoarch/Quartz5Plugins.git",
-      "commit": "ef3be42dca0ccf23ed2f9fe98289abb713bae7ef",
+      "commit": "969a6681d2b28ed09c8721c517efdc9c16bb2f20",
       "subdir": "plugins/article-title",
       "installedAt": "2026-12-29T12:13:12.625Z"
     },
@@ -19,7 +19,7 @@
         "name": "folder-page"
       },
       "resolved": "https://github.com/hyodoarch/Quartz5Plugins.git",
-      "commit": "ef3be42dca0ccf23ed2f9fe98289abb713bae7ef",
+      "commit": "969a6681d2b28ed09c8721c517efdc9c16bb2f20",
       "subdir": "plugins/folder-page",
       "installedAt": "2026-12-29T12:13:12.625Z"
     },
@@ -30,7 +30,7 @@
         "name": "graph-ja"
       },
       "resolved": "https://github.com/hyodoarch/Quartz5Plugins.git",
-      "commit": "ef3be42dca0ccf23ed2f9fe98289abb713bae7ef",
+      "commit": "969a6681d2b28ed09c8721c517efdc9c16bb2f20",
       "subdir": "plugins/graph-ja",
       "installedAt": "2026-12-29T12:13:12.625Z"
     },
@@ -41,7 +41,7 @@
         "name": "quartz-advanced-canvas-pages"
       },
       "resolved": "https://github.com/hyodoarch/Quartz5Plugins.git",
-      "commit": "ef3be42dca0ccf23ed2f9fe98289abb713bae7ef",
+      "commit": "969a6681d2b28ed09c8721c517efdc9c16bb2f20",
       "subdir": "plugins/quartz-advanced-canvas-pages",
       "installedAt": "2026-12-29T12:13:12.625Z"
     },
@@ -52,7 +52,7 @@
         "name": "quartz-auto-link-card-enhanced"
       },
       "resolved": "https://github.com/hyodoarch/Quartz5Plugins.git",
-      "commit": "ef3be42dca0ccf23ed2f9fe98289abb713bae7ef",
+      "commit": "969a6681d2b28ed09c8721c517efdc9c16bb2f20",
       "subdir": "plugins/quartz-auto-link-card-enhanced",
       "installedAt": "2026-12-29T12:13:12.625Z"
     },
@@ -63,7 +63,7 @@
         "name": "quartz-image-captions"
       },
       "resolved": "https://github.com/hyodoarch/Quartz5Plugins.git",
-      "commit": "ef3be42dca0ccf23ed2f9fe98289abb713bae7ef",
+      "commit": "969a6681d2b28ed09c8721c517efdc9c16bb2f20",
       "subdir": "plugins/quartz-image-captions",
       "installedAt": "2026-12-29T12:13:12.625Z"
     },
@@ -74,7 +74,7 @@
         "name": "quartz-image-grid-captions"
       },
       "resolved": "https://github.com/hyodoarch/Quartz5Plugins.git",
-      "commit": "ef3be42dca0ccf23ed2f9fe98289abb713bae7ef",
+      "commit": "969a6681d2b28ed09c8721c517efdc9c16bb2f20",
       "subdir": "plugins/quartz-image-grid-captions",
       "installedAt": "2026-12-29T12:13:12.625Z"
     },
@@ -85,7 +85,7 @@
         "name": "recent-notes"
       },
       "resolved": "https://github.com/hyodoarch/Quartz5Plugins.git",
-      "commit": "ef3be42dca0ccf23ed2f9fe98289abb713bae7ef",
+      "commit": "969a6681d2b28ed09c8721c517efdc9c16bb2f20",
       "subdir": "plugins/recent-notes",
       "installedAt": "2026-12-29T12:13:12.625Z"
     },
@@ -96,7 +96,7 @@
         "name": "tag-page"
       },
       "resolved": "https://github.com/hyodoarch/Quartz5Plugins.git",
-      "commit": "ef3be42dca0ccf23ed2f9fe98289abb713bae7ef",
+      "commit": "969a6681d2b28ed09c8721c517efdc9c16bb2f20",
       "subdir": "plugins/tag-page",
       "installedAt": "2026-12-29T12:13:12.625Z"
     },
