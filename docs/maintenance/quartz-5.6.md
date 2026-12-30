@@ -21,11 +21,17 @@ npx quartz build --offline --output offline-site
 ## 仕様と実装
 
 - 基点は無聊写記 `16a9ac52` と [Quartz v5.6.0](https://github.com/jackyzha0/quartz/releases/tag/v5.6.0)（`c133b795`）。旧版に集約プラグインを入れた比較用ビルドと、本体を更新したビルドを分けた。
-- 公式パッケージは npm と `package-lock.json` で管理する。無効だったテーマの取得設定を除去。公開9件は `quartz.config.yaml` の repo、subdir、name で選び、`quartz.lock.json` で [Quartz5Plugins の 969a668](https://github.com/hyodoarch/Quartz5Plugins/commit/969a6681d2b28ed09c8721c517efdc9c16bb2f20) に固定した。`plugins/article-end-ad` はサイト固有のJavaScript実装で、このサイトと一緒に管理する。型定義がないため型出力のスキップ表示が出る。
+- 公式パッケージは npm と `package-lock.json` で管理する。無効だったテーマの取得設定を除去。移行時は公開9件を `quartz.config.yaml` の repo、subdir、name で選び、`quartz.lock.json` で [Quartz5Plugins の 969a668](https://github.com/hyodoarch/Quartz5Plugins/commit/969a6681d2b28ed09c8721c517efdc9c16bb2f20) に固定した。`plugins/article-end-ad` はサイト固有のJavaScript実装で、このサイトと一緒に管理する。型定義がないため型出力のスキップ表示が出る。
 - 更新時は別の作業コピーで設定と取得先を確認する。`npx quartz plugin install --from-config --dry-run` で削除対象も確認してから再解決し、各プラグインのコミット、差分、表示を検査する。subdir の既存キャッシュは別のコミットでも再利用されることがある。固定版を変更したら新規コピーで確認するか、生成済みの `.quartz/plugins` を退避してから取得する。再現するだけなら `--from-config` を付けない。`.quartz/plugins` は再生成物。Actions は両ロックファイルをキャッシュキーに使用し、旧パッチを適用しない。
 - 変換順は GFM 30、Obsidian 40、単画像キャプション45、リンク処理・コード着色60、画像グリッド70。従来の改行と段組みを維持するため `strictLineBreaks` と `blockWrappers` は無効。画像ラッパーの違いはプラグインと `custom.scss` で吸収する。
 - `quartz.ts` で Explorer の固定順、非表示項目、最近のノートの条件、旧 `tags.html` から一覧への転送を管理する。`Head.tsx` の記事メタデータ、構造化データ、404の戻り先、日本語表示、端末別の解析除外を維持。型名の衝突は共通インデックスで重複する型の再エクスポートを避けて対処した。Windows ではファイルを直接開いた際の検索結果がドライブ直下を指さないよう `quartz/util/offline.ts` を補正した。
 - 旧 `post/2005` と `post/2010` の2記事は aliases で転送を維持した。Movable Type と MODx のコード例、朝の家の見出しとタグ、再生可能エネルギー記事の壊れたNEDOリンクを補正した。外部PDFの提供継続は未確認。フッターの /About は実在する /about に合わせた。オフラインで添付画像を開くリンク19件に .html が付かないようページと添付を区別した。
+
+## 2026-12-30 単画像キャプションの更新
+
+[旧版の報告 #1](https://github.com/hyodoarch/quartz-image-captions/issues/1) と [修正提案 #2](https://github.com/hyodoarch/quartz-image-captions/pull/2) を受け、`quartz-image-captions` だけを [0.2.1（86d9ed5）](https://github.com/hyodoarch/Quartz5Plugins/commit/86d9ed587c8640eeb09375ffae22fb181dd5e1f0) に更新した。ほかの8件は `969a668` を維持。既定の実行順が45になり、サイトの明示設定と一致する。Obsidian が span で囲んだ単独画像にリンク付きの説明を表示し、文中の画像では代替テキストに内部の識別子を残さない。
+
+検証コピーで `npx quartz plugin install quartz-image-captions --latest --dry-run` を確認し、対象だけを更新する。再現時は新規コピーで冒頭の固定版取得手順を使う。Quartz 5.6.0 の通常版とオフライン版で各713ページ、キャプション35件、内部リンク14,358件を照合した。代表3記事の画像と説明文の配置を幅390pxと1440pxで比較した。
 
 ## 再検査
 

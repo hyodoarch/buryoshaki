@@ -63,9 +63,9 @@
         "name": "quartz-image-captions"
       },
       "resolved": "https://github.com/hyodoarch/Quartz5Plugins.git",
-      "commit": "969a6681d2b28ed09c8721c517efdc9c16bb2f20",
+      "commit": "86d9ed587c8640eeb09375ffae22fb181dd5e1f0",
       "subdir": "plugins/quartz-image-captions",
-      "installedAt": "2026-12-29T12:13:12.625Z"
+      "installedAt": "2026-12-30T02:13:53.443Z"
     },
     "quartz-image-grid-captions": {
       "source": {
