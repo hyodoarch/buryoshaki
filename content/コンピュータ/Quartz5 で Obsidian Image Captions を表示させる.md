@@ -75,11 +75,11 @@ Image Captions をインストールすると、標準の画像の埋め込み�
 > 
 > このノートを執筆しているときは、Image Grid の存在を知らなかったので、Image Captions を quartz5 へ移植で何とかなる、と思っていた。
 > 
-> しかしモバイル表示は思うようにならなかったため、新たに "Image Grid Captions"というObsidian プラグインを開発し、それに対応する "quartz-image-grid-capthons" も作った。これらについての仕様・解説は、今後ノートにする。リポジトリは下記を参照。
+> しかしモバイル表示は思うようにならなかったため、新たに "Image Grid Captions"というObsidian プラグインを開発し、それに対応する "quartz-image-grid-captions" も作った。これらについての仕様・解説は、今後ノートにする。リポジトリは下記を参照。
 > 
 > [hyodoarch/obsidian-image-grid-captions: Equal-height, uncropped image rows with individual captions for Obsidian and matching Quartz Markdown.](https://github.com/hyodoarch/obsidian-image-grid-captions)
 >
- > [hyodoarch/quartz-image-grid-captions: Equal-height, uncropped image rows with Obsidian-compatible captions for Quartz v5.](https://github.com/hyodoarch/quartz-image-grid-captions)
+ > [Quartz5Plugins / quartz-image-grid-captions: Equal-height, uncropped image rows with Obsidian-compatible captions for Quartz v5.](https://github.com/hyodoarch/Quartz5Plugins/tree/main/plugins/quartz-image-grid-captions)
 
 上記のように、Image Captions をインストールすることにより、①キャプションを付けることができ、②画像配置をコントロールする、といったことができる。画像幅は Obsidian 標準と同様に指定できる。
 
